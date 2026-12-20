@@ -84,9 +84,10 @@ bool MigrateHandleOperator::attach(const MigrationBaseInfo* info)
     HandleStatement handleStatement(getHandle());
     bool succeed = handleStatement.prepare(attach);
     if (succeed) {
-        if (!cipher.empty()) {
-            handleStatement.bindBLOB(cipher);
-        }
+        // The attach statement always carries a KEY clause, so the parameter
+        // must always be bound. Binding an empty blob means the source
+        // database is plaintext.
+        handleStatement.bindBLOB(cipher);
         succeed = handleStatement.step();
         handleStatement.finalize();
     }

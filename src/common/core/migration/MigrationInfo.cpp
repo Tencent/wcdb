@@ -48,9 +48,14 @@ MigrationDatabaseInfo::MigrationDatabaseInfo(const UnsafeStringView& path,
         stream << getSchemaPrefix() << m_sourcePath.hash();
         m_schema = stream.str();
         m_statementForAttachingSchema = StatementAttach().attach(m_sourcePath).as(m_schema);
-        if (!cipher.empty()) {
-            m_statementForAttachingSchema.key(BindParameter(1));
-        }
+        // Always specify the KEY of the attached statement so that the source
+        // database is opened with exactly the cipher we bind at attach time,
+        // instead of falling back to the key of the main database. SQLCipher
+        // inherits the main database's key when ATTACH has no KEY clause, which
+        // fails when the target database is encrypted but the source is plaintext.
+        // Binding an empty cipher explicitly disables the codec for the source,
+        // so `sourceCipher == nil` means the source database is plaintext.
+        m_statementForAttachingSchema.key(BindParameter(1));
     } else {
         m_schema = Schema::main();
     }
