@@ -89,8 +89,10 @@ Data EncryptedSerializable::encryptedSerialize() const
 
         unsigned char *pData
         = (unsigned char *) sqlite3Codec(pCodec, encryptAddr, pageNo, 6);
-        WCTAssert(pData != nullptr);
-        if (*pData == 0 && memcmp(pData, pData + 1, pageSize - 1) == 0) {
+        // sqlite3Codec returns NULL when the page encryption fails (see SQLCipher 4.4.2).
+        // It may also return the buffer cleared to zero on other codec paths, so both are
+        // treated as a failure here. Checking NULL first avoids a null-pointer dereference.
+        if (pData == nullptr || (*pData == 0 && memcmp(pData, pData + 1, pageSize - 1) == 0)) {
             Error error(Error::Code::Corrupt,
                         Error::Level::Warning,
                         StringView::formatted(
