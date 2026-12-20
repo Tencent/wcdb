@@ -1,3 +1,12 @@
+## v2.1.17
+
+* Raise the minimum macOS deployment target to 12.0
+* Fix backup failure on database with triggers, views or virtual tables
+* Fix migration when target database is encrypted but source is plaintext
+* Fix VACUUM INTO failure on already-WAL databases
+* Fix other known bugs
+
+
 ## v2.1.16
 
 * Fix build error on Xcode 26.4
