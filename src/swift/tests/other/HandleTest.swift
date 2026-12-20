@@ -64,7 +64,7 @@ class HandleTests: DatabaseTestCase, @unchecked Sendable {
             XCTAssertNil(objects)
             handle.detachCancellationSignal()
         }
-        usleep(10000)
+        usleep(1000)
         signal.cancel()
         group.wait()
         XCTAssertTrue(hasTestInterrupt)
