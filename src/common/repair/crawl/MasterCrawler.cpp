@@ -62,17 +62,23 @@ void MasterCrawler::onCellCrawled(const Cell &cell)
     if (cell.getValueType(2) == Cell::Type::Text) {
         master.tableName = cell.stringValue(2);
     }
+    if (cell.getValueType(4) == Cell::Type::Text) {
+        master.sql = cell.stringValue(4);
+    }
     if (cell.getValueType(3) == Cell::Type::Integer) {
         master.rootpage = (int) cell.integerValue(3);
-        if (master.rootpage <= 0) {
+        //The root page of a trigger, a view or a virtual table is always 0 in sqlite_master,
+        //because they don't own a b-tree. It's valid rather than corruption.
+        if (master.rootpage <= 0
+            && !master.type.caseInsensitiveEqual("trigger")
+            && !master.type.caseInsensitiveEqual("view")
+            && !(master.type.caseInsensitiveEqual("table")
+                 && MasterItem::isVirtualTable(master.sql))) {
             markAsCorrupted(cell.getPage().number,
                             StringView::formatted("Root page: %d in Master is less than or equal to 0.",
                                                   master.rootpage));
             return;
         }
-    }
-    if (cell.getValueType(4) == Cell::Type::Text) {
-        master.sql = cell.stringValue(4);
     }
     m_delegate->onMasterCellCrawled(cell, master);
 }

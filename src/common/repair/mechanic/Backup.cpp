@@ -518,6 +518,14 @@ void Backup::onMasterCellCrawled(const Cell &cell, const MasterItem &master)
     } else if (filter(master.tableName)
                && !MasterItem::isReservedTableName(master.tableName)
                && !MasterItem::isReservedTableName(master.name)) {
+        if (master.type.caseInsensitiveEqual("view")
+            || (master.type.caseInsensitiveEqual("table")
+                && MasterItem::isVirtualTable(master.sql))) {
+            //A view and a virtual table own no leaf page. Skipping them avoids both crawling
+            //an invalid root page and inserting a content with empty sql, which would fail
+            //to be serialized into the material.
+            return;
+        }
         Material::Content &content = getOrCreateContent(master.tableName);
         if (master.type.caseInsensitiveEqual("table")
             && master.name.caseInsensitiveEqual(master.tableName)) {

@@ -35,6 +35,7 @@ public:
     MasterItem();
 
     static bool isReservedTableName(const UnsafeStringView &tableName);
+    static bool isVirtualTable(const UnsafeStringView &sql);
 
     StringView type;
     StringView name;

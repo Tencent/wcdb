@@ -191,6 +191,10 @@ void FullCrawler::onMasterCellCrawled(const Cell &cell, const MasterItem &master
         return;
     } else {
         if (master.type.caseInsensitiveEqual("table")) {
+            if (MasterItem::isVirtualTable(master.sql)) {
+                //A virtual table owns no leaf page, skipping it avoids crawling an invalid root page.
+                return;
+            }
             WCTAssert(master.tableName.caseInsensitiveEqual(master.name));
             if (assembleTable(master.name, master.sql)) {
                 crawl(master.rootpage);

@@ -38,6 +38,17 @@ bool MasterItem::isReservedTableName(const UnsafeStringView &tableName)
     return tableName.hasPrefix("sqlite_");
 }
 
+bool MasterItem::isVirtualTable(const UnsafeStringView &sql)
+{
+    //A virtual table is created by a "CREATE VIRTUAL TABLE" statement.
+    //Its content is managed by the virtual table module, so it has no b-tree and
+    //its root page in sqlite_master is always 0.
+    const UnsafeStringView createVirtualTable("CREATE VIRTUAL TABLE");
+    return sql.length() >= createVirtualTable.length()
+           && sql.subStr(0, createVirtualTable.length())
+              .caseInsensitiveEqual(createVirtualTable);
+}
+
 } //namespace Repair
 
 } //namespace WCDB
