@@ -7,9 +7,9 @@ let package = Package(
     name: "WCDBSwift",
     platforms: [
         .macOS(.v12),
-        .watchOS(.v4),
-        .tvOS(.v12),
-        .iOS(.v12)],
+        .watchOS(.v9),
+        .tvOS(.v15),
+        .iOS(.v15)],
     products: [
         .library(name: "WCDBSwift", targets: ["WCDBSwift"]),
         .library(name: "WCDBSwiftDynamic", type: .dynamic, targets: ["WCDBSwift"]),
