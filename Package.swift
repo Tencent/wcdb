@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "WCDBSwift",
     platforms: [
-        .macOS(.v10_13),
+        .macOS(.v12),
         .watchOS(.v4),
         .tvOS(.v12),
         .iOS(.v12)],

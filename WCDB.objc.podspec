@@ -17,7 +17,7 @@ Pod::Spec.new do |wcdb|
   wcdb.author       = { "Qiuwen-Chen" => "qwchen2008@163.com" }
   wcdb.module_name  = "WCDBObjc"
   wcdb.ios.deployment_target = "11.0"
-  wcdb.osx.deployment_target = "10.13"
+  wcdb.osx.deployment_target = "12.0"
   wcdb.watchos.deployment_target = "7.0"
   wcdb.tvos.deployment_target = "12.4"
   wcdb.source       = { :git => "https://github.com/Tencent/wcdb.git", :tag => "v#{wcdb.version}" }
