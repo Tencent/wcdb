@@ -1,4 +1,4 @@
-// swift-tools-version: 5.5
+// swift-tools-version: 5.9
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -13,11 +13,40 @@ let package = Package(
     products: [
         .library(name: "WCDBSwift", targets: ["WCDBSwift"]),
         .library(name: "WCDBSwiftDynamic", type: .dynamic, targets: ["WCDBSwift"]),
+        .library(name: "WCDBCpp", targets: ["WCDBCpp"]),
+        .library(name: "WCDBObjc", targets: ["WCDBObjc"]),
+        .library(name: "WCDB", targets: ["WCDBSwift", "WCDBObjc", "WCDBCpp"]),
     ],
     dependencies: [
         .package(url: "https://github.com/Tencent/sqlcipher", .exactItem("1.4.9"))
     ],
     targets: [
+        .target(
+            name: "WCDBObjc",
+            dependencies: [.target(name: "common"), .target(name: "objc-core")],
+            path: "src/objc",
+            exclude: [
+                "tests",
+                // platform sources owned by the `objc-core` target
+                "core/WCTFileManager.mm",
+                "core/WCTFoundation.mm",
+                "core/WCTFTSTokenizerUtil.mm",
+                "core/WCTOperationQueue.mm",
+            ],
+            cSettings: [
+                .define("SQLITE_WCDB", to: "1"),
+                .define("SQLITE_WCDB_LOCK_HOOK", to: "1"),
+                .define("SQLITE_WCDB_CHECKPOINT_HANDLER", to: "1"),
+                .define("SQLITE_WCDB_SUSPEND", to: "1"),
+                .define("SQLITE_WCDB_IMPROVED_CHECKPOINT", to: "1"),
+                .define("SQLITE_HAS_CODEC"),
+                .define("SQLITE_DEFAULT_PAGE_SIZE", to: "4096"),
+                .define("SQLITE_DEFAULT_SYNCHRONOUS", to: "1"),
+                .define("SQLITE_DEFAULT_WAL_SYNCHRONOUS", to: "1"),
+                .define("SQLITE_DEFAULT_LOCKING_MODE", to: "0"),
+                .define("SQLITE_DEFAULT_WAL_AUTOCHECKPOINT", to: "0"),
+            ],
+        ),
         .target(
             name: "objc-core",
             path: "src/objc/core",
@@ -88,6 +117,7 @@ let package = Package(
                 .headerSearchPath("../../objc/orm/coding")
             ],
             linkerSettings: [
+                .linkedFramework("Foundation"),
                 .linkedFramework("UIKit", .when(platforms: [.iOS])),
             ]
         ),
@@ -152,6 +182,14 @@ let package = Package(
             linkerSettings: [
                 .linkedLibrary("z"),
             ]
+        ),
+        .target(
+            name: "WCDBCpp",
+            dependencies: [.target(name: "common")],
+            path: "src/cpp",
+            exclude: [
+                "tests",
+            ],
         ),
         .target(
             name: "bridge",

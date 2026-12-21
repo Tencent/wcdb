@@ -1,0 +1,1 @@
+../../common/winq/statement/StatementDelete.hpp

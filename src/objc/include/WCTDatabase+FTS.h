@@ -1,0 +1,1 @@
+../fts/WCTDatabase+FTS.h

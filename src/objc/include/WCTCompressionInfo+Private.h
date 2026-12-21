@@ -1,0 +1,1 @@
+../compression/WCTCompressionInfo+Private.h

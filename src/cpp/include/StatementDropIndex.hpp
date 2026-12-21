@@ -1,0 +1,1 @@
+../../common/winq/statement/StatementDropIndex.hpp

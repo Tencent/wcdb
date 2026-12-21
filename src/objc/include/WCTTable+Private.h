@@ -1,0 +1,1 @@
+../table/WCTTable+Private.h

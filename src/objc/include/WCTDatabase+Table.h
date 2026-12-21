@@ -1,0 +1,1 @@
+../table/WCTDatabase+Table.h

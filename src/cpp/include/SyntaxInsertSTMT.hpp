@@ -1,0 +1,1 @@
+../../common/winq/syntax/stmt/SyntaxInsertSTMT.hpp

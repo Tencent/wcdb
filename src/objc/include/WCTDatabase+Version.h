@@ -1,0 +1,1 @@
+../core/WCTDatabase+Version.h

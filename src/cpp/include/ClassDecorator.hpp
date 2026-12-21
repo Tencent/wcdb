@@ -1,0 +1,1 @@
+../../common/base/ClassDecorator.hpp
