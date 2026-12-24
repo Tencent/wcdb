@@ -242,6 +242,13 @@ file(GLOB_RECURSE WCDB_PUBLIC_HEADERS
     ${WCDB_SRC_DIR}/cpp/WCDBCpp.h
 )
 
+# The SwiftPM targets re-expose the headers through flat, checked-in symlink
+# directories (src/cpp/include, src/objc/include). Those symlinks are not real
+# headers, but the globs above match them too, and file(COPY) below would copy
+# the relative symlinks into export_headers/WCDB unchanged, leaving dangling
+# links that break packaging. Drop exactly those two directories.
+list(FILTER WCDB_PUBLIC_HEADERS EXCLUDE REGEX "/cpp/include/|/objc/include/")
+
 if (WCONAN_MODE)
     set(EXPORT_PUBLIC_HEADERS_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../WeChat/export_headers)
 else ()
