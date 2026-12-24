@@ -43,8 +43,16 @@ file(GLOB_RECURSE WCDB_CPP_SRC
     ${WCDB_SRC_DIR}/cpp/*.h
     ${WCDB_SRC_DIR}/cpp/*.hpp
 )
-list(FILTER WCDB_CPP_SRC EXCLUDE REGEX "(.*/tests/.*)")
+# Exclude the tests and the SwiftPM symlink directory. The latter only
+# re-exports headers that are already compiled from their real locations, and
+# on Windows build hosts its symlinks are checked out as plain text files.
+list(FILTER WCDB_CPP_SRC EXCLUDE REGEX "(.*/tests/.*|/cpp/include/)")
 recursive_subdirs(WCDB_CPP_INCLUDES ${WCDB_SRC_DIR}/cpp)
+# src/cpp/include is a flat symlink directory re-exporting headers for
+# SwiftPM. On Windows build hosts those symlinks are checked out as plain
+# files holding the link target, so it must not be an include path; the real
+# headers are already reachable through the directories collected above.
+list(FILTER WCDB_CPP_INCLUDES EXCLUDE REGEX "/cpp/include$")
 
 file(GLOB_RECURSE WCDB_BRIDGE_SRC
     ${WCDB_SRC_DIR}/bridge/base/*.[ch]
@@ -55,6 +63,8 @@ file(GLOB_RECURSE WCDB_BRIDGE_SRC
     ${WCDB_SRC_DIR}/bridge/winqbridge/*.[ch]pp
 )
 recursive_subdirs(WCDB_BRIDGE_INCLUDES ${WCDB_SRC_DIR}/bridge)
+# Same as src/cpp/include above: a flat symlink directory for SwiftPM.
+list(FILTER WCDB_BRIDGE_INCLUDES EXCLUDE REGEX "/bridge/include$")
 
 # Copy all headers to include folder
 file(GLOB_RECURSE WCDB_PUBLIC_HEADERS
