@@ -102,6 +102,7 @@ Pod::Spec.new do |wcdb|
   wcdb.exclude_files = [
   	"src/common/platform/WCTFileManager.cpp", 
 	"src/common/platform/WCTOperationQueue.cpp", 
+	"src/objc/include/**/*.{h,hpp}",
 	"src/objc/tests/**/*.{h,hpp,c,cpp,m,mm}"
   ]
   wcdb.frameworks = "CoreFoundation", "Security", "Foundation"

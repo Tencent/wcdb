@@ -63,6 +63,7 @@ Pod::Spec.new do |wcdb|
   ]
   wcdb.exclude_files = [
   	"src/cpp/tests/**/*.{h,hpp,c,cpp}",
+	"src/cpp/include/**/*.{h,hpp}",
   	"src/common/platform/WCTFileManager.cpp",
   	"src/common/platform/WCTOperationQueue.cpp",
   ]

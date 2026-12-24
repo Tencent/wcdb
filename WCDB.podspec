@@ -115,6 +115,8 @@ Pod::Spec.new do |wcdb|
   wcdb.exclude_files = [
   	"src/common/platform/WCTFileManager.cpp",
 	"src/common/platform/WCTOperationQueue.cpp",
+	"src/cpp/include/**/*.{swift,h,hpp,c,cpp,m,mm}",
+	"src/objc/include/**/*.{swift,h,hpp,c,cpp,m,mm}",
 	"src/cpp/tests/**/*.{swift,h,hpp,c,cpp,m,mm}",
 	"src/objc/tests/**/*.{swift,h,hpp,c,cpp,m,mm}",
 	"src/swift/tests/**/*.{swift,h,hpp,c,cpp,m,mm}",
